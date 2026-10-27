@@ -144,7 +144,7 @@
 
         <h3>Core tables</h3>
         <ul>
-            <li><strong>providers</strong> — id, slug, display name, website, status (provisional, claimed, verified), source kind (scraped, adapter, federated), canonical actor URI once the provider runs its own server, claim and consent notes</li>
+            <li><strong>providers</strong> — id, slug, display name, website, status (provisional, claimed, verified), source kind (scraped, federated), canonical actor URI once the provider runs its own server, claim and consent notes</li>
             <li><strong>provider_sources</strong> — where each provider's data comes from, last fetch time, ETag and content hash</li>
             <li><strong>opportunities</strong> — id, provider, authoritative source URI, title, description, publish start and end, status, raw source JSON, content hash, first seen, last seen, updated</li>
             <li><strong>roles</strong> — per opportunity, mirroring the standard's Role (commitment, apply link, age limits, remote participation, skills, requirements)</li>
@@ -210,11 +210,9 @@
             <li>Handlers are idempotent: upserts keyed by object URI, and an Update older than the stored version is ignored.</li>
         </ol>
 
-        <h3>Imports and adapters</h3>
+        <h3>Imports</h3>
         <ul>
             <li><strong>Scrapers</strong> run on Cron Triggers, put one job per source on a Queue, normalise to the standard and upsert. Compare content hashes first so unchanged records cost no writes.</li>
-            <li><strong>Push adapters:</strong> providers call a signed webhook (HMAC per provider).</li>
-            <li><strong>Pull adapters:</strong> Ogood polls a normalised feed with ETag or If-Modified-Since.</li>
         </ul>
 
         <h2>Trust, privacy and security</h2>
@@ -273,7 +271,7 @@
             <li><strong>ActivityPub read side:</strong> WebFinger, NodeInfo, the instance actor, labelled provisional provider actors, opportunity and session objects with content negotiation, and outboxes.</li>
             <li><strong>Follows, the delivery ledger,</strong> the Queue consumer and the cron sweeper.</li>
             <li><strong>R2 media, check-ins and attestations.</strong></li>
-            <li><strong>Provider adapters</strong> (push and pull) and the claim flow.</li>
+            <li><strong>The provider claim flow.</strong></li>
             <li><strong>Later:</strong> provider-run servers and migration, two-party signed completion claims, Vectorize semantic search, and a graph projection if needed.</li>
         </ol>
 
